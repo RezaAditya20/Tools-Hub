@@ -72,7 +72,7 @@
       items += `<div class="nav-category">${cat}</div>`;
       tools.forEach((t) => {
         const active = current && t.href.split("/").pop() === current ? " active" : "";
-        items += `<a class="nav-item${active}" href="${ROOT}${t.href}" style="--icon-bg:${t.c1}">
+        items += `<a class="nav-item${active}" href="${ROOT}${t.href}" style="--icon-bg:${t.c1}${active ? ";view-transition-name:nav-active" : ""}">
           <span class="nav-ico"><i data-lucide="${t.icon}"></i></span>
           <span class="label">${t.label}</span>
         </a>`;
@@ -148,6 +148,23 @@
       document.addEventListener("DOMContentLoaded", initScroll);
     } else {
       initScroll();
+    }
+  })();
+
+  // ── View transition: header halaman ↔ kartu tool di index ──
+  // Slug = nama file tanpa .html, huruf kecil (mis. Query-Data-Update.html
+  // → tool-query-data-update) — harus sama dengan name kartu di index.html.
+  (function () {
+    function initVtHeader() {
+      const tb = document.querySelector(".title-block");
+      if (!tb) return;
+      const slug = current.replace(/\.html$/i, "").toLowerCase();
+      tb.style.viewTransitionName = "tool-" + slug;
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initVtHeader);
+    } else {
+      initVtHeader();
     }
   })();
 

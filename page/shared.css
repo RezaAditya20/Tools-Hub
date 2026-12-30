@@ -1841,3 +1841,37 @@ body:has(#navbar) .container {
 .navbar .fa-regular, .nav-burger .fa-regular {
     font-family: "Font Awesome 7 Pro Emb" !important;
 }
+
+/* ═══════════════════════════ 18. VIEW TRANSITIONS (MPA) ═══════════════════════════ */
+/* Transisi antar halaman (cross-document): kartu tool ↔ header halaman,
+   dan item navbar aktif berpindah antar menu. Progressive enhancement —
+   browser tanpa dukungan tetap navigasi normal. */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-group(*) {
+    animation-duration: 0.32s;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+/* Indikator menu aktif di navbar: slide antar posisi */
+::view-transition-group(nav-active),
+::view-transition-old(nav-active),
+::view-transition-new(nav-active) {
+    animation-duration: 0.28s;
+}
+
+/* Saat halaman baru reveal via VT, kartu di index jangan ulang animasi
+   masuk (snapshot VT sudah membawa keadaan akhir kartu) */
+html:active-view-transition .tool-card {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}

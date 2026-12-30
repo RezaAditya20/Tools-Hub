@@ -36,3 +36,5 @@
 2026-11-21 14:20 (query-update) - Input Username diberi border 1px + radius 6px dan textarea Baris 1/2 dibuat rounded 6px seperti search field
 2026-11-21 14:20 (query-update) - Centang Mode formula di halaman langsung fokus ke input Username; centang sakelar Mode formula di modal preview langsung fokus ke kolom huruf pertama
 2026-11-21 14:20 (query-update) - Ganti semua karakter em dash jadi hyphen di halaman Query Data Update
+
+2026-12-30 10:29 (shared) - View Transitions cross-document (MPA): @view-transition navigation auto di shared.css, kartu tool di index <-> .title-block halaman (nama tool-<slug>), item navbar aktif bernama nav-active morph antar menu, card-in dimatikan saat VT aktif, hormati prefers-reduced-motion
