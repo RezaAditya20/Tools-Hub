@@ -40,3 +40,5 @@
 2026-12-30 10:29 (shared) - View Transitions cross-document (MPA): @view-transition navigation auto di shared.css, kartu tool di index <-> .title-block halaman (nama tool-<slug>), item navbar aktif bernama nav-active morph antar menu, card-in dimatikan saat VT aktif, hormati prefers-reduced-motion
 
 2026-12-30 10:30 (shared) - Hapus tool Streaming Player yang tidak terpakai: buang objek kartu dari daftar TOOLS index.html dan kategori Media & Streaming dari CAT_ORDER (kartu jadi 15, kategori 4)
+
+2026-12-30 10:32 (shared) - Perbaiki kedip setelah transisi VT: ganti html:active-view-transition .tool-card {animation:none} (berhenti berlaku pas transisi selesai -> card-in restart dari opacity 0) dengan class permanen html.vt-reveal yang dipasang sekali via event pagereveal (e.viewTransition) di navbar.js; sekalian matikan ulang animasi topbar h1 (topbar-fade-left) saat reveal

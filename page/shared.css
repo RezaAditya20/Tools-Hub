@@ -1862,9 +1862,13 @@ body:has(#navbar) .container {
     animation-duration: 0.28s;
 }
 
-/* Saat halaman baru reveal via VT, kartu di index jangan ulang animasi
-   masuk (snapshot VT sudah membawa keadaan akhir kartu) */
-html:active-view-transition .tool-card {
+/* Halaman yang di-reveal via VT: jangan ulang animasi masuk kartu (index) dan
+   judul halaman (topbar h1) — snapshot VT sudah membawa keadaan akhirnya.
+   Pakai class permanen .vt-reveal (dipasang navbar.js lewat pagereveal), BUKAN
+   :active-view-transition: pseudo-class berhenti cocok tepat saat transisi
+   selesai → aturan animation:none lepas → animasi restart dari awal → kedip. */
+html.vt-reveal .tool-card,
+html.vt-reveal .topbar h1 {
     animation: none;
 }
 

@@ -8,6 +8,16 @@
   const mount = document.getElementById("navbar");
   if (!mount) return;
 
+  /* Cross-document View Transition: tandai halaman yang di-reveal lewat VT
+     dengan class permanen "vt-reveal" (dipasang sekali di pagereveal, TIDAK
+     dilepas). Class ini mematikan animasi masuk (card-in di index, topbar h1)
+     supaya tidak restart/berkedip setelah transisi selesai. Jangan pakai
+     :active-view-transition — aturan itu berhenti berlaku di akhir transisi
+     dan animasi CSS langsung restart dari awal (penyebab kedip). */
+  window.addEventListener("pagereveal", (e) => {
+    if (e.viewTransition) document.documentElement.classList.add("vt-reveal");
+  });
+
   // Sembunyikan navbar di halaman Tools Hub (index.html)
   if (location.pathname.split("/").pop() === "index.html") {
     mount.remove();
