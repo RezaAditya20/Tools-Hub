@@ -18,6 +18,44 @@
     if (e.viewTransition) document.documentElement.classList.add("vt-reveal");
   });
 
+  /* ── Fade mask konten di bawah elemen sticky (semua halaman) ──
+     - Scroll container berisi thead sticky -> class .is-scrolled (fade bawah thead)
+     - Scroll horizontal -> class .scrolled-left (fade kanan kolom sticky)
+     - .search-wrap sticky yang menempel di atas -> class .is-stuck */
+  (function initContentFades() {
+    function onScrollCapture(e) {
+      const el = e.target;
+      if (!(el instanceof Element)) return;
+      el.classList.toggle("is-scrolled", el.scrollTop > 1);
+      el.classList.toggle("scrolled-left", el.scrollLeft > 1);
+    }
+    document.addEventListener("scroll", onScrollCapture, { capture: true, passive: true });
+
+    let ticking = false;
+    function updateStickySearches() {
+      ticking = false;
+      document.querySelectorAll(".search-wrap").forEach((sw) => {
+        const cs = getComputedStyle(sw);
+        if (cs.position !== "sticky") {
+          sw.classList.remove("is-stuck");
+          return;
+        }
+        const top = parseFloat(cs.top) || 0;
+        const rect = sw.getBoundingClientRect();
+        const stuck = window.scrollY > 1 && rect.top <= top + 1 && rect.bottom > top + 1;
+        sw.classList.toggle("is-stuck", stuck);
+      });
+    }
+    function requestStickySearches() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateStickySearches);
+    }
+    window.addEventListener("scroll", requestStickySearches, { passive: true });
+    window.addEventListener("resize", requestStickySearches);
+    updateStickySearches();
+  })();
+
   // Sembunyikan navbar di halaman Tools Hub (index.html)
   if (location.pathname.split("/").pop() === "index.html") {
     mount.remove();
@@ -57,6 +95,9 @@
       return [];
     }
   }
+
+  /* Diisi oleh initNavFade di bawah; dipanggil ulang saat daftar menu berubah */
+  let updateNavFade = null;
 
   function buildItems() {
     const nav = mount.querySelector(".nav-items");
@@ -121,6 +162,29 @@
   const activeItem = mount.querySelector(".nav-item.active");
   if (activeItem) activeItem.scrollIntoView({ block: "center", behavior: "instant" });
   window.addEventListener("tools-hidden-change", () => { buildItems(); refreshIcons(); });
+
+  // ── Fade mask item menu saat lewat di bawah search (shared.css: .nav-items) ──
+  (function initNavFade() {
+    const items = mount.querySelector(".nav-items");
+    if (!items) return;
+    const FADE = 20;
+    function update() {
+      const max = items.scrollHeight - items.clientHeight;
+      const top = items.scrollTop;
+      items.style.setProperty("--nav-fade-top", (top > 1 ? FADE : 0) + "px");
+      items.style.setProperty("--nav-fade-bottom", (max - top > 1 ? FADE : 0) + "px");
+    }
+    let ticking = false;
+    function request() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { ticking = false; update(); });
+    }
+    items.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    update();
+    updateNavFade = update;
+  })();
 
   // Tampilkan navbar SEKETIKA setelah build (sinkron) — jangan via setTimeout.
   // Class ini (opacity:1) harus sudah ada saat collapse-warm dilepas, supaya
@@ -197,6 +261,7 @@
       }
       cat.style.display = hasVisible ? "" : "none";
     });
+    if (updateNavFade) updateNavFade();
   }
 
   mount.querySelector("#nav-search").addEventListener("input", applySearchFilter);

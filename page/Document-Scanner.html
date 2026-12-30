@@ -14,7 +14,6 @@
     <title>Document Scanner — Auto Crop & Perjelas Teks</title>
     <link rel="icon" type="image/svg+xml" href="../icon.svg" />
     <meta name="description" content="Scan dokumen: auto-crop mengikuti bentuk dokumen + filter perjelas teks (OpenCV.js)." />
-    <script src="https://docs.opencv.org/4.x/opencv.js" onload="window.__opencvOnLoad && window.__opencvOnLoad()"></script>
     <style>
       /* ── Upload ── */
       .upload-zone {
@@ -374,18 +373,61 @@
       let gray = false, sharp = false, thrMode = "none";
       let contrast = 1.1, bright = 0;
 
-      /* ── OpenCV ready ── */
-      window.__opencvOnLoad = function () {
-        cvStatus.textContent = "siap";
+      /* ── OpenCV.js loader (non-blocking: dimuat setelah halaman tampil) ── */
+      // Sebelumnya script opencv.js (±11 MB) dimuat sinkron di <head> sehingga
+      // memblokir render -> halaman blank sampai download selesai.
+      const OPENCV_URL = "https://docs.opencv.org/4.x/opencv.js";
+      let cvLoadPromise = null;
+
+      function markCvReady() {
         cvReady = true;
-      };
-      // fallback: jika onload lewat (cache), cek tiap 200ms
-      const cvTimer = setInterval(() => {
-        if (typeof cv !== "undefined" && cv.getPerspectiveTransform) {
-          cvStatus.textContent = "siap"; cvReady = true; clearInterval(cvTimer);
-        }
-      }, 200);
-      setTimeout(() => { if (!cvReady) cvStatus.textContent = "gagal load (cek koneksi)"; }, 12000);
+        cvStatus.textContent = "siap";
+      }
+
+      function loadOpenCV() {
+        if (cvReady) return Promise.resolve();
+        if (cvLoadPromise) return cvLoadPromise;
+        cvStatus.textContent = "memuat OpenCV.js…";
+        cvLoadPromise = new Promise((resolve, reject) => {
+          let poll = null;
+          let timeout = null;
+          const cleanup = () => { clearInterval(poll); clearTimeout(timeout); };
+          const finish = () => {
+            if (typeof cv !== "undefined" && cv.getPerspectiveTransform) {
+              cleanup();
+              markCvReady();
+              resolve();
+              return true;
+            }
+            return false;
+          };
+          const s = document.createElement("script");
+          s.src = OPENCV_URL;
+          s.async = true;
+          s.onload = () => {
+            // Runtime wasm opencv.js kadang belum siap tepat saat onload -> poll
+            if (finish()) return;
+            poll = setInterval(finish, 100);
+            timeout = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
+          };
+          s.onerror = () => { cleanup(); reject(new Error("network")); };
+          document.head.appendChild(s);
+        }).catch((err) => {
+          cvLoadPromise = null;
+          cvStatus.textContent = "gagal load (cek koneksi)";
+          throw err;
+        });
+        return cvLoadPromise;
+      }
+
+      // Preload setelah halaman selesai dirender supaya tidak menghambat buka halaman
+      function scheduleOpenCVPreload() {
+        const start = () => { loadOpenCV().catch(() => {}); };
+        if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 1500 });
+        else setTimeout(start, 500);
+      }
+      if (document.readyState === "complete") scheduleOpenCVPreload();
+      else window.addEventListener("load", scheduleOpenCVPreload, { once: true });
 
       /* ── Upload handlers ── */
       uploadZone.addEventListener("click", () => fileInput.click());
@@ -404,7 +446,14 @@
 
       function handleFile(file) {
         selectedFile = file;
-        if (!cvReady) { showToast("OpenCV.js belum siap, tunggu sebentar…", "error"); return; }
+        if (cvReady) { processFile(file); return; }
+        showToast("Memuat OpenCV.js…");
+        loadOpenCV()
+          .then(() => processFile(file))
+          .catch(() => showToast("Gagal memuat OpenCV.js. Cek koneksi.", "error"));
+      }
+
+      function processFile(file) {
         const img = new Image();
         img.onload = () => {
           canvas.width = img.naturalWidth;

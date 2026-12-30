@@ -87,6 +87,26 @@
         z-index: 1;
       }
 
+      /* Fade mask di tepi kanan kolom sticky saat tabel di-scroll horizontal */
+      .result-table th:first-child::after,
+      .result-table td:first-child::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: -14px;
+        width: 14px;
+        pointer-events: none;
+        background: linear-gradient(to right, color-mix(in srgb, var(--bg) 92%, var(--fg)), transparent);
+        opacity: 0;
+        transition: opacity 0.18s ease;
+      }
+
+      .scrolled-left .result-table th:first-child::after,
+      .scrolled-left .result-table td:first-child::after {
+        opacity: 1;
+      }
+
       .result-table th:nth-child(2),
       .result-table td:nth-child(2) {
         min-width: 320px !important;
