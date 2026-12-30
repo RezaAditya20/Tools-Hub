@@ -69,23 +69,14 @@
   const current = location.pathname.split("/").pop();
 
   // Daftar tool — icon = Lucide icon name, diwarnai via --icon-bg.
-  const TOOLS = [
-    { label: "Data Comparer", href: "page/Data-Comparer.html", c1: "#f87171", icon: "table-2", cat: "Data & Comparison" },
-    { label: "Excel Compare", href: "page/Excel-Compare.html", c1: "#34d399", icon: "file-spreadsheet", cat: "Data & Comparison" },
-    { label: "Subject Comparer", href: "page/Subject-Comparer.html", c1: "#c084fc", icon: "layers", cat: "Data & Comparison" },
-    { label: "Query Data Update", href: "page/Query-Data-Update.html", c1: "#818cf8", icon: "database", cat: "Data & Comparison" },
-    { label: "Document Scanner", href: "page/Document-Scanner.html", c1: "#34d399", icon: "scan", cat: "Documents & OCR" },
-    { label: "OCR", href: "page/OCR.html", c1: "#38bdf8", icon: "scan-eye", cat: "Documents & OCR" },
-    { label: "HTML Report Inspector", href: "page/HTML-Report-Inspector.html", c1: "#f472b6", icon: "file-code", cat: "Documents & OCR" },
-    { label: "Extract Subjects", href: "page/Extract-Subjects.html", c1: "#fb923c", icon: "folder-tree", cat: "Academic" },
-    { label: "Kalender Akademik", href: "page/Kalender-Akademik.html", c1: "#60a5fa", icon: "calendar", cat: "Academic" },
-    { label: "Italic Fixer", href: "page/Italic-Fixer.html", c1: "#a78bfa", icon: "italic", cat: "Academic" },
-    { label: "Address Fixer", href: "page/Address-Fixer.html", c1: "#f87171", icon: "map-pin", cat: "Utilities" },
-    { label: "Fix Name", href: "page/Fix-Name.html", c1: "#f472b6", icon: "user-pen", cat: "Utilities" },
-    { label: "Username Maker", href: "page/Username-Maker.html", c1: "#22d3ee", icon: "user", cat: "Utilities" },
-    { label: "Variable Python", href: "page/Variable-Python.html", c1: "#60a5fa", icon: "code", cat: "Utilities" },
-    { label: "Date Formatter", href: "page/Date-Formatter.html", c1: "#fbbf24", icon: "calendar-days", cat: "Utilities" },
-  ];
+  /* Daftar tool tunggal: diambil dari tools.js (window.ToolHub) */
+  const TOOLS = (window.ToolHub ? window.ToolHub.tools : []).map((t) => ({
+    label: t.title,
+    href: t.href,
+    c1: t.c1,
+    icon: t.lucide,
+    cat: t.category,
+  }));
 
   function getHidden() {
     if (window.Settings) return Settings.get("tools-hidden", []);
@@ -107,7 +98,7 @@
       .filter((t) => hidden.indexOf(t.label) === -1);
 
     /* Group by category */
-    const catOrder = ["Data & Comparison", "Documents & OCR", "Academic", "Utilities"];
+    const catOrder = window.ToolHub ? window.ToolHub.categories : [];
     const grouped = {};
     filtered.forEach((t) => {
       const c = t.cat || "Lainnya";

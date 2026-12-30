@@ -35,7 +35,8 @@ DB_PATH = os.path.join(DB_DIR, "config.db")
 
 def _init_db():
     os.makedirs(DB_DIR, exist_ok=True)
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=5)
+    conn.execute("PRAGMA journal_mode=WAL")
     conn.execute(
         "CREATE TABLE IF NOT EXISTS settings ("
         "  key TEXT PRIMARY KEY,"
@@ -48,7 +49,7 @@ def _init_db():
 
 
 def _db_get(key: str):
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=5)
     row = conn.execute("SELECT value FROM settings WHERE key = ?", (key,)).fetchone()
     conn.close()
     if row is None:
@@ -60,7 +61,7 @@ def _db_get(key: str):
 
 
 def _db_get_all() -> dict:
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=5)
     rows = conn.execute("SELECT key, value FROM settings").fetchall()
     conn.close()
     result = {}
@@ -73,7 +74,7 @@ def _db_get_all() -> dict:
 
 
 def _db_set(key: str, value: str):
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=5)
     conn.execute(
         "INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES (?, ?, CURRENT_TIMESTAMP)",
         (key, value),
@@ -83,7 +84,7 @@ def _db_set(key: str, value: str):
 
 
 def _db_delete(key: str):
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=5)
     conn.execute("DELETE FROM settings WHERE key = ?", (key,))
     conn.commit()
     conn.close()
@@ -235,16 +236,24 @@ def file_snapshots():
     return snaps
 
 
+RELOAD_DEBOUNCE = 0.4  # detik tenang sebelum restart (hindari reload ganda saat save)
+
+
 def watcher(stop_event):
     prev = file_snapshots()
+    changed = []
+    last_change = 0.0
     while not stop_event.is_set():
-        time.sleep(1)
+        time.sleep(0.1)
         curr = file_snapshots()
-        changed = [p for p in set(curr) | set(prev) if curr.get(p) != prev.get(p)]
-        if changed:
+        diff = [p for p in set(curr) | set(prev) if curr.get(p) != prev.get(p)]
+        if diff:
+            changed.extend(p for p in diff if p not in changed)
+            last_change = time.monotonic()
+        prev = curr
+        if changed and time.monotonic() - last_change >= RELOAD_DEBOUNCE:
             print(f"  [reload] {', '.join(changed)}")
             os.execv(sys.executable, [sys.executable] + sys.argv)
-        prev = curr
 
 
 def main():

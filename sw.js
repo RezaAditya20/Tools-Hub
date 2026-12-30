@@ -3,7 +3,8 @@
  * stale-while-revalidate untuk aset statis same-origin.
  * /api/* tidak pernah disentuh (data dinamis: settings).
  */
-const CACHE = "tools-hub-v1";
+// Bump this version on every deploy so stale-while-revalidate drops old assets.
+const CACHE = "tools-hub-v2";
 
 const PRECACHE = [
   "/",
@@ -12,6 +13,7 @@ const PRECACHE = [
   "/icon.svg",
   "/icon-192.png",
   "/icon-512.png",
+  "/tools.js",
   "/navbar.js",
   "/page/shared.css",
 ];
