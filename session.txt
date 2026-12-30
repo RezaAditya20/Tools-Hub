@@ -42,3 +42,5 @@
 2026-12-30 10:30 (shared) - Hapus tool Streaming Player yang tidak terpakai: buang objek kartu dari daftar TOOLS index.html dan kategori Media & Streaming dari CAT_ORDER (kartu jadi 15, kategori 4)
 
 2026-12-30 10:32 (shared) - Perbaiki kedip setelah transisi VT: ganti html:active-view-transition .tool-card {animation:none} (berhenti berlaku pas transisi selesai -> card-in restart dari opacity 0) dengan class permanen html.vt-reveal yang dipasang sekali via event pagereveal (e.viewTransition) di navbar.js; sekalian matikan ulang animasi topbar h1 (topbar-fade-left) saat reveal
+
+2026-12-30 10:37 (pwa) - Perbaiki PWA: manifest start_url/scope/id '/' (sebelumnya /Tools-Hub/ -> 404 di Vercel), tambah icon-192.png & icon-512.png hasil resize PNG asli dari icon.svg, buat sw.js (precache core, network-first navigasi, SWR aset, skip /api/), meta theme-color + apple-touch-icon di index.html
