@@ -3,12 +3,13 @@
 /*
 !index.html
 !navbar.js
+!tools.js
+!sw.js
 !icon.svg
+!icon-192.png
+!icon-512.png
 !manifest.json
 !vercel.json
 !package.json
 !page
 !fontawesome
-
-# Isi page/ yang tidak dipakai web
-page/Backup

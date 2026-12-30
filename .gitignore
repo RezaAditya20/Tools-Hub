@@ -1,6 +1,4 @@
 node_modules/
-page/Task/
 dist/
-stremio-libs/
 electron/
 *.db

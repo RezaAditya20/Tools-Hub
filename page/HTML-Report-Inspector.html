@@ -8,10 +8,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-        <link rel="preload" href="../fontawesome/webfonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="../fontawesome/webfonts/fa-duotone-900.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="../fontawesome/css/fontawesome.css" />
-    <link rel="stylesheet" href="../fontawesome/css/duotone.css" />
+    <link rel="preload" href="../fontawesome/webfonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../fontawesome/css/fontawesome.css" />
+    <link rel="stylesheet" href="../fontawesome/css/solid.css" />
     <link rel="stylesheet" href="../fontawesome/css/regular.css" />
     <title>HTML Report Inspector</title>
     <link rel="icon" type="image/svg+xml" href="../icon.svg" />
@@ -681,21 +681,6 @@
         document.querySelectorAll(".code-line.hl").forEach((l) => l.classList.remove("hl"));
         clearPreviewHighlight();
         document.getElementById("breadcrumb").innerHTML = "";
-      }
-
-      function highlightPreview(el) {
-        clearPreviewHighlight();
-        if (el) {
-          el.classList.add("preview-hover-outline");
-          highlightedEl = el;
-          // Also highlight code
-          const match = elementMap.find((m) => m.el === el);
-          if (match) {
-            const lines = document.querySelectorAll(".code-line");
-            for (let i = match.startLine; i <= match.endLine && i < lines.length; i++) lines[i].classList.add("hl");
-            updateBreadcrumb(el);
-          }
-        }
       }
 
       function clearPreviewHighlight() {

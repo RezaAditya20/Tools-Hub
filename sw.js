@@ -4,7 +4,7 @@
  * /api/* tidak pernah disentuh (data dinamis: settings).
  */
 // Bump this version on every deploy so stale-while-revalidate drops old assets.
-const CACHE = "tools-hub-v2";
+const CACHE = "tools-hub-v4";
 
 const PRECACHE = [
   "/",
@@ -16,6 +16,33 @@ const PRECACHE = [
   "/tools.js",
   "/navbar.js",
   "/page/shared.css",
+  "/page/confirm.js",
+  "/page/lazy-libs.js",
+  "/page/settings.js",
+  "/page/theme.js",
+  "/page/theme-splash.js",
+  "/fontawesome/css/fontawesome.css",
+  "/fontawesome/css/regular.css",
+  "/fontawesome/css/solid.css",
+  "/fontawesome/css/duotone.css",
+  "/fontawesome/webfonts/fa-regular-400.woff2",
+  "/fontawesome/webfonts/fa-solid-900.woff2",
+  "/fontawesome/webfonts/fa-duotone-900.woff2",
+  "/page/Address-Fixer.html",
+  "/page/Data-Comparer.html",
+  "/page/Date-Formatter.html",
+  "/page/Document-Scanner.html",
+  "/page/Excel-Compare.html",
+  "/page/Extract-Subjects.html",
+  "/page/Fix-Name.html",
+  "/page/HTML-Report-Inspector.html",
+  "/page/Italic-Fixer.html",
+  "/page/Kalender-Akademik.html",
+  "/page/OCR.html",
+  "/page/Query-Data-Update.html",
+  "/page/Subject-Comparer.html",
+  "/page/Username-Maker.html",
+  "/page/Variable-Python.html",
 ];
 
 self.addEventListener("install", (event) => {

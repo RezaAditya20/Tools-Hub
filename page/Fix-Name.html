@@ -8,10 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-        <link rel="preload" href="../fontawesome/webfonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="../fontawesome/webfonts/fa-duotone-900.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="../fontawesome/css/fontawesome.css" />
-    <link rel="stylesheet" href="../fontawesome/css/duotone.css" />
+    <link rel="preload" href="../fontawesome/webfonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../fontawesome/css/fontawesome.css" />
     <link rel="stylesheet" href="../fontawesome/css/regular.css" />
     <title>Fix Name</title>
     <link rel="icon" type="image/svg+xml" href="../icon.svg" />
@@ -952,24 +950,6 @@
           updateSummary();
           document.getElementById("btn-export").disabled = !matches.length;
           document.getElementById("btn-copy").disabled = !matches.length;
-        }
-
-        function updateRowStatus(idx) {
-          const tbody = document.getElementById("match-tbody");
-          const rows = tbody.querySelectorAll("tr");
-          if (!rows[idx]) return;
-          const m = matches[idx];
-          const bestScore = m.accepted && m.suggestions[0] ? m.suggestions[0].score : 0;
-          const badge = rows[idx].querySelector(".status-badge");
-          const statusCls = m.cleared ? "status-nomatch" : m.accepted ? (m.matchedName === m.input ? "status-exact" : bestScore < 0.5 ? "status-close" : "status-match") : "status-nomatch";
-          const statusTxt = m.cleared ? "Cleared" : m.accepted ? (m.matchedName === m.input ? "Exact" : bestScore < 0.5 ? "Close" : "Matched") : "Belum";
-          badge.className = "status-badge " + statusCls;
-          badge.textContent = statusTxt;
-          if (hasUsername) {
-            const tds = rows[idx].querySelectorAll("td");
-            tds[3].textContent = m.cleared ? "-" : m.username;
-          }
-          updateSummary();
         }
 
         function updateSummary() {

@@ -8,10 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-        <link rel="preload" href="../fontawesome/webfonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="../fontawesome/webfonts/fa-duotone-900.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="../fontawesome/css/fontawesome.css" />
-    <link rel="stylesheet" href="../fontawesome/css/duotone.css" />
+    <link rel="preload" href="../fontawesome/webfonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../fontawesome/css/fontawesome.css" />
     <link rel="stylesheet" href="../fontawesome/css/regular.css" />
     <title>OCR — Extract Text from Image</title>
     <link rel="icon" type="image/svg+xml" href="../icon.svg" />
@@ -671,10 +669,6 @@
       outputArea.addEventListener("input", () => {
         charCount.textContent = outputArea.value.length + " karakter";
       });
-
-      function escapeHtml(s) {
-        return (s||"").replace(/[&<"'>]/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" })[m]);
-      }
 
       /* ── Paste image from clipboard ── */
       document.addEventListener("paste", (e) => {

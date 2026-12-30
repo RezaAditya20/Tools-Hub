@@ -352,7 +352,6 @@ button:disabled {
 
 /* Icon buttons */
 .btn-icon-only:hover:not(:disabled),
-.btn-icon:hover:not(:disabled),
 .nav-burger:hover {
     transform: scale(1.05);
     transition: transform 0.15s;
@@ -807,22 +806,6 @@ tbody tr.selected:hover {
     display: block;
 }
 
-.view.active.view-anim {
-    animation: apple-fade-in 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) both;
-}
-
-@keyframes apple-fade-in {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 /* ═══════════════════════════ 14. STATUS / MISC ═══════════════════════════ */
 .empty-state {
     text-align: center;
@@ -1194,20 +1177,6 @@ td {
     text-align: center;
 }
 
-.warning {
-    margin-top: 8px;
-    padding: 10px 14px;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 69, 58, 0.25);
-    background: rgba(255, 69, 58, 0.08);
-    color: var(--red);
-    font-size: 0.8125rem;
-}
-
-.warning.hidden {
-    display: none;
-}
-
 textarea {
     min-height: 72px;
 }
@@ -1446,33 +1415,6 @@ textarea {
     padding-top: 4px;
 }
 
-.nav-collapse-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-    padding: 0;
-    border: none;
-    border-radius: 6px;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-    box-shadow: none;
-    transition: all 0.15s;
-}
-
-.nav-collapse-btn:hover {
-    background: color-mix(in srgb, var(--muted) 12%, transparent);
-    color: var(--fg);
-}
-
-.nav-collapse-btn i {
-    font-size: 16px;
-    line-height: 1;
-}
-
 .nav-top {
     display: flex;
     align-items: center;
@@ -1520,90 +1462,6 @@ textarea {
 .nav-search:focus {
     outline: none;
     border-color: transparent !important;
-}
-
-.nav-footer-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.nav-home {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    flex-shrink: 0;
-    border-radius: 6px;
-    background: transparent;
-    color: var(--muted);
-    text-decoration: none;
-    transition: all 0.15s;
-}
-
-.nav-home:hover {
-    background: color-mix(in srgb, var(--muted) 12%, transparent);
-    color: var(--fg);
-}
-
-.nav-home svg {
-    width: 18px;
-    height: 18px;
-}
-
-.navbar.collapsed {
-    width: 64px;
-    overflow: visible;
-}
-
-/* .nav-items punya overflow-y:auto (clip horizontal) → bebaskan saat collapsed */
-.navbar.collapsed .nav-items {
-    overflow: visible;
-    -webkit-mask-image: none;
-    mask-image: none;
-}
-
-.navbar.collapsed .nav-search, .navbar.collapsed .nav-footer-left {
-    display: none;
-}
-
-.navbar.collapsed .nav-category {
-    display: none;
-}
-
-/* Collapsed: .nav-footer-left hilang → center-kan tombol collapse di .nav-top */
-.navbar.collapsed .nav-top {
-    justify-content: center;
-}
-
-.navbar.collapsed .nav-item {
-    position: relative;
-}
-
-.navbar.collapsed .nav-item .label {
-    position: absolute;
-    left: calc(100% + 10px);
-    top: 50%;
-    transform: translateY(-50%);
-    padding: 4px 10px;
-    border-radius: 8px;
-    background: var(--card);
-    color: var(--fg);
-    border: 1px solid var(--border);
-    box-shadow: none;
-    white-space: nowrap;
-    font-weight: 500;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.15s ease;
-    z-index: 200;
-}
-
-.navbar.collapsed .nav-item:hover .label {
-    opacity: 1;
-    visibility: visible;
 }
 
 .nav-item {
@@ -1720,39 +1578,6 @@ textarea {
         box-shadow: 8px 0 32px rgba(0, 0, 0, 0.45);
     }
 
-    .nav-collapse-btn {
-        display: none;
-    }
-
-    /* Collapsed (persist di localStorage dari desktop) tidak berlaku di mobile:
-     jangan ciutkan & jangan jadikan tooltip → nama tampil inline di drawer. */
-    .navbar.collapsed {
-        width: 220px;
-    }
-
-    .navbar.collapsed .nav-top {
-        justify-content: flex-start;
-    }
-
-    .navbar.collapsed .nav-footer-left {
-        display: flex;
-    }
-
-    .navbar.collapsed .nav-item .label, .navbar.collapsed .nav-item:hover .label {
-        position: static;
-        left: auto;
-        top: auto;
-        transform: none;
-        padding: 0;
-    border: none !important;
-        background: none;
-        box-shadow: none;
-        border-radius: 0;
-        white-space: normal;
-        opacity: 1;
-        visibility: visible;
-    }
-
     .navbar.loaded {
         transition: transform 0.28s cubic-bezier(0.25, 0.1, 0.25, 1), width 0.28s cubic-bezier(0.25, 0.1, 0.25, 1);
     }
@@ -1791,10 +1616,6 @@ body:has(#navbar) .container {
         padding-top: 24px;
         padding-bottom: 24px;
         margin: 0 auto;
-    }
-
-    body:has(#navbar.collapsed) .container {
-        padding-left: 96px;
     }
 }
 

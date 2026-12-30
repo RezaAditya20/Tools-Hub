@@ -8,10 +8,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-        <link rel="preload" href="../fontawesome/webfonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="../fontawesome/webfonts/fa-duotone-900.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fontawesome/webfonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../fontawesome/css/fontawesome.css" />
-    <link rel="stylesheet" href="../fontawesome/css/duotone.css" />
+    <link rel="stylesheet" href="../fontawesome/css/solid.css" />
     <link rel="stylesheet" href="../fontawesome/css/regular.css" />
     <title>Document Scanner — Auto Crop & Perjelas Teks</title>
     <link rel="icon" type="image/svg+xml" href="../icon.svg" />
@@ -633,7 +633,6 @@
         // tolak HANYA kalau kuadrilateral menutupi SELURUH frame DENGAN rasio
         // aspek = gambar (border penuh). Dokumen di tangan yang mepet ke tepi
         // punya rasio beda (kertas panjang) → tetap lewat, biar jadi path miring.
-        const touchesAll = (s) => pts.every(p => (s === "l" ? p.x <= T : s === "r" ? p.x >= W - T : s === "t" ? p.y <= T : p.y >= H - T));
         const bb = { x: Math.min(...pts.map(p => p.x)), y: Math.min(...pts.map(p => p.y)), x2: Math.max(...pts.map(p => p.x)), y2: Math.max(...pts.map(p => p.y)) };
         const coversFrame = bb.x <= T && bb.x2 >= W - T && bb.y <= T && bb.y2 >= H - T;
         const aspect = (bb.x2 - bb.x) / Math.max(1, bb.y2 - bb.y);
@@ -691,13 +690,6 @@
         if (bot - top < H * 0.3 || rgt - lft < W * 0.3) return null;
         return { x: lft, y: top, w: rgt - lft, h: bot - top };
       }
-      function srcMat_roi(src, out, box) {
-        const rect = new cv.Rect(box.x, box.y, box.w, box.h);
-        const roi = src.roi(rect);
-        roi.copyTo(out);
-        roi.delete();
-      }
-
       // median piksel grayscale (untuk adaptive Canny threshold)
       function medianGray(mat) {
         const d = mat.data; // Uint8 single channel
