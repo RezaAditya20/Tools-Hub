@@ -13,7 +13,6 @@
     <link rel="stylesheet" href="../fontawesome/css/regular.css" />
     <title>Address Fixer</title>
     <link rel="icon" type="image/svg+xml" href="../icon.svg" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <style>
       .topbar-row {
         align-items: flex-start;
@@ -296,6 +295,7 @@
 
     <div id="toast-container" class="toast-container"></div>
 
+    <script src="lazy-libs.js"></script>
     <script>
       (function () {
         "use strict";
@@ -847,8 +847,19 @@
         });
 
         /* ══════════ Export Excel ══════════ */
-        document.getElementById("btn-export").addEventListener("click", () => {
+        document.getElementById("btn-export").addEventListener("click", async () => {
           if (!rows.length) return;
+          let XLSX;
+          try {
+            showToast("Memuat library Excel...");
+            XLSX = await LazyLibs.xlsx([
+              "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
+              "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js",
+            ]);
+          } catch (err) {
+            showToast("Gagal memuat library Excel: " + err.message, true);
+            return;
+          }
           const data = rows.map((r, i) => {
             const obj = {};
             EXPORT_HEADERS.forEach((h, ci) => (obj[h] = toExportRow(r, i)[ci]));

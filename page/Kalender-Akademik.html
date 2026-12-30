@@ -17,7 +17,6 @@
 <link rel="stylesheet" href="../fontawesome/css/fontawesome.css" />
     <link rel="stylesheet" href="../fontawesome/css/duotone.css" />
     <link rel="stylesheet" href="../fontawesome/css/regular.css" />
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <style>
       .topbar { }
       .topbar-row { align-items: flex-start; }
@@ -467,6 +466,7 @@
     </div>
 
     <script src="confirm.js"></script>
+    <script src="lazy-libs.js"></script>
     <script>
       (function () {
         "use strict";
@@ -1004,6 +1004,18 @@
           const file = e.target.files[0];
           if (!file) return;
           const ext = file.name.split(".").pop().toLowerCase();
+          if (ext !== "csv") {
+            try {
+              await LazyLibs.xlsx([
+                "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js",
+                "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
+              ]);
+            } catch (err) {
+              showToast("Gagal memuat library Excel: " + err.message, true);
+              e.target.value = "";
+              return;
+            }
+          }
           const reader = new FileReader();
 
           reader.onload = async (ev) => {

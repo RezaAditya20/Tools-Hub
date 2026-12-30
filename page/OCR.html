@@ -14,7 +14,6 @@
     <title>OCR — Extract Text from Image</title>
     <link rel="icon" type="image/svg+xml" href="../icon.svg" />
     <meta name="description" content="Ekstrak teks dari gambar secara client-side menggunakan Tesseract.js." />
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <style>
       .topbar { }
       .topbar-row { align-items: flex-start; }
@@ -297,6 +296,7 @@
 
     <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
+    <script src="lazy-libs.js"></script>
     <script>
     (function () {
       /* ── Toast ── */
@@ -581,9 +581,13 @@
         progressWrap.classList.add("show");
         actionRow.style.display = "none";
         progressBar.style.width = "0%";
-        progressText.textContent = "Memuat model OCR...";
+        progressText.textContent = "Memuat library OCR...";
 
         try {
+          const Tesseract = await LazyLibs.tesseract([
+            "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js",
+          ]);
+          progressText.textContent = "Memuat model OCR...";
           const result = await Tesseract.recognize(selectedFile, selectedLang, {
             logger: (m) => {
               if (m.status === "recognizing text") {

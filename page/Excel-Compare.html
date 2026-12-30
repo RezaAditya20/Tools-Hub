@@ -13,7 +13,6 @@
     <link rel="stylesheet" href="../fontawesome/css/regular.css" />
     <title>Excel Compare</title>
     <link rel="icon" type="image/svg+xml" href="../icon.svg" />
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
       .topbar { }
       .topbar-row { align-items: flex-start; }
@@ -258,6 +257,7 @@
       </div>
     </div>
 
+    <script src="lazy-libs.js"></script>
     <script>
     (function(){
       // === Views ===
@@ -285,7 +285,17 @@
         input.addEventListener("change",()=>{ if(input.files.length) onFile(input.files[0]); });
       }
 
-      function handleFile(file, side){
+      async function handleFile(file, side){
+        let XLSX;
+        try{
+          XLSX = await LazyLibs.xlsx([
+            "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js",
+            "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
+          ]);
+        }catch(err){
+          showToast("Gagal memuat library Excel: "+err.message, "error");
+          return;
+        }
         const reader = new FileReader();
         reader.onload = (e)=>{
           try{
