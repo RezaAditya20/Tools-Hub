@@ -206,6 +206,7 @@ code {
 
 .title-block {
     min-width: 0;
+    view-transition-class: page-header;
 }
 
 .topbar-actions {
@@ -1711,6 +1712,50 @@ body:has(#navbar) .container {
 ::view-transition-old(nav-active),
 ::view-transition-new(nav-active) {
     animation-duration: 0.28s;
+}
+
+/* Motion blur untuk shared transition header: kartu tool (index) <-> .title-block
+   di setiap halaman. Elemen ditandai view-transition-class: page-header supaya
+   bisa ditarget tanpa tahu nama tool-<slug>-nya. */
+::view-transition-group(*.page-header) {
+    animation-duration: 0.42s;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+::view-transition-old(*.page-header) {
+    animation: vt-header-blur-out 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+::view-transition-new(*.page-header) {
+    animation: vt-header-blur-in 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes vt-header-blur-out {
+    from {
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    to {
+        opacity: 0;
+        filter: blur(12px);
+    }
+}
+
+@keyframes vt-header-blur-in {
+    from {
+        opacity: 0;
+        filter: blur(12px);
+    }
+
+    55% {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
 }
 
 /* Halaman yang di-reveal via VT: jangan ulang animasi masuk kartu (index) dan
